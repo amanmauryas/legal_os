@@ -129,7 +129,7 @@ Follow these steps to deploy LegalFlow AI to GitHub, Render, and Vercel.
    git add .
    git commit -m "feat: initial commit of LegalFlow AI MVP"
    git branch -M main
-   git remote add origin https://github.com/yourusername/your-repo-name.git
+   git remote add origin https://github.com/amanmauryas/legal_os.git
    git push -u origin main
    ```
    *(Note: The database `.env` files are ignored automatically by `.gitignore` to prevent leaking secrets.)*
