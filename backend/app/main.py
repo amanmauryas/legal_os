@@ -12,6 +12,23 @@ import sys
 # Initialize database tables if not running tests
 if "pytest" not in sys.modules:
     Base.metadata.create_all(bind=engine)
+    
+    # Auto-seed if the database is empty
+    from app.db.database import SessionLocal
+    from app.db.models import User
+    from app.db.seed import seed_db
+    
+    db = SessionLocal()
+    try:
+        if db.query(User).count() == 0:
+            print("Database is empty. Auto-seeding default credentials...")
+            seed_db()
+            print("Auto-seeding complete.")
+    except Exception as e:
+        print(f"Auto-seed check skipped or failed: {e}")
+    finally:
+        db.close()
+
 
 
 app = FastAPI(
